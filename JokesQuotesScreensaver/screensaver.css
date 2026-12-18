@@ -1,0 +1,150 @@
+:root {
+  --hue: 260;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hue), 60%, 12%),
+    hsl(calc(var(--hue) + 40), 55%, 22%),
+    hsl(calc(var(--hue) + 80), 50%, 14%)
+  );
+  background-size: 300% 300%;
+  animation: drift 30s ease infinite;
+  transition: background 3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes drift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0;   transform: translateY(0); }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0;   transform: translateY(-60px); }
+}
+
+#clock {
+  position: fixed;
+  top: 32px;
+  right: 48px;
+  text-align: right;
+  opacity: 0.75;
+}
+
+#time {
+  font-size: 56px;
+  font-weight: 200;
+  letter-spacing: 2px;
+}
+
+#date {
+  font-size: 18px;
+  font-weight: 300;
+}
+
+#card {
+  max-width: min(1100px, 80vw);
+  padding: 56px 72px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#tag {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: hsla(calc(var(--hue) + 40), 80%, 60%, 0.25);
+}
+
+#main-text {
+  font-size: clamp(28px, 3.6vw, 54px);
+  line-height: 1.35;
+  font-weight: 300;
+}
+
+#card.quote #main-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+#card.quote #main-text::before { content: "\201C"; opacity: 0.5; }
+#card.quote #main-text::after  { content: "\201D"; opacity: 0.5; }
+
+#sub-text {
+  margin-top: 32px;
+  font-size: clamp(20px, 2.2vw, 34px);
+  font-weight: 400;
+  color: hsl(calc(var(--hue) + 60), 90%, 80%);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#sub-text.show {
+  opacity: 1;
+}
+
+#card.quote #sub-text {
+  font-size: clamp(16px, 1.6vw, 24px);
+  letter-spacing: 1px;
+}
+
+#hint {
+  position: fixed;
+  bottom: 24px;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.35;
+}

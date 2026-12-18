@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Screen Saver Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>AI Jokes &amp; Quotes</h1>
+
+  <label class="row">
+    <span>Enabled</span>
+    <input type="checkbox" id="enabled">
+  </label>
+
+  <label class="row">
+    <span>Show</span>
+    <select id="mode">
+      <option value="both">Jokes &amp; Quotes</option>
+      <option value="jokes">AI Jokes only</option>
+      <option value="quotes">Quotes only</option>
+    </select>
+  </label>
+
+  <label class="row">
+    <span>Joke language</span>
+    <select id="jokeLanguage">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="hi">हिन्दी</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </label>
+
+  <label class="row">
+    <span>Start after idle (min)</span>
+    <input type="number" id="idleMinutes" min="1" max="120" step="1">
+  </label>
+
+  <label class="row">
+    <span>Change every (sec)</span>
+    <input type="number" id="intervalSec" min="5" max="120" step="1">
+  </label>
+
+  <button id="preview">Preview now</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

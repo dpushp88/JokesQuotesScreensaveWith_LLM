@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AI Jokes & Quotes Screen Saver",
+  "version": "1.0.0",
+  "description": "A full-screen screen saver that shows jokes about AI or beautiful quotes when your computer is idle.",
+  "permissions": ["idle", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "AI Jokes & Quotes Screen Saver",
+    "default_popup": "popup.html"
+  }
+}
